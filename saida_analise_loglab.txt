@@ -1,0 +1,159 @@
+
+======================================================================
+Visão geral
+======================================================================
+eventos: 100,000  |  de 2026-12-07 00:00:00.117000+00:00 a 2026-12-07 03:25:25.871000+00:00 (UTC)
+conjunto: ds_9342be1ee81c
+                                                                    0                                 1                                                       2
+timestamp                            2026-12-07 00:00:00.117000+00:00  2026-12-07 00:00:00.212000+00:00                        2026-12-07 00:00:00.297000+00:00
+level                                                            INFO                              INFO                                                    INFO
+service                                                  auth-service                   payment-gateway                                        inventory-worker
+environment                                                production                        production                                              production
+host                                                   auth-service-3                 payment-gateway-2                                      inventory-worker-1
+trace_id                             ac324d69859c1bd5a37744c210145c62  51f91bfc348e3244ce67ffac7f2cf8e5                        db33d9b2e3cdbabc79cc4b6f56a547f2
+span_id                                              5229116a06124e31                  180c881eb74b8ea0                                        f320402ff8d39c16
+client_ip                                               198.51.100.50                     203.0.113.168                                             192.0.2.102
+country                                                            JP                                BR                                                      US
+method                                                           POST                              POST                                                    POST
+route                                                     /auth/login                 /payments/webhook                                             /stock/sync
+status                                                            200                               200                                                     200
+duration_ms                                                        73                               172                                                     106
+user_id                                                     usr_40369                         usr_51753                                               usr_56419
+event                                              user_login_success          payment_webhook_received                                      stock_synchronized
+order_value                                                       0.0                               0.0                                                     0.0
+user_agent      Mozilla/5.0 (iPhone; CPU iPhone OS 18_1) Safari/604.1       EcommerceApp-Android/4.12.0  Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0
+dataset_id                                            ds_9342be1ee81c                   ds_9342be1ee81c                                         ds_9342be1ee81c
+order_id                                                          NaN                               NaN                                                     NaN
+parent_span_id                                                    NaN                               NaN                                                     NaN
+minuto                                      2026-12-07 00:00:00+00:00         2026-12-07 00:00:00+00:00                               2026-12-07 00:00:00+00:00
+erro                                                            False                             False                                                   False
+
+======================================================================
+01 · Tráfego e erros
+======================================================================
+                  eventos  erros  avisos  taxa_erro_%
+service                                              
+catalog-api          6326    232     227         3.67
+payment-gateway     17651    608     221         3.44
+checkout-service    29015    617     331         2.13
+auth-service         6424     65     283         1.01
+api-gateway         17586     42     204         0.24
+inventory-worker    18354     38     379         0.21
+waf-edge             4644      0    4644         0.00
+
+Eventos por status HTTP:
+status
+200    57190
+201    12155
+202    22764
+401     1692
+403     2375
+404      612
+409      270
+429     1340
+500      338
+502      544
+503      320
+504      400
+
+Taxa de erro (level=ERROR): 1.60%
+Respostas 5xx:              1.60%
+Respostas 4xx:              6.29%
+
+Eventos por minuto: mediana 538, máximo 627 às 01:07
+Minutos com MENOS tráfego (quedas):
+                           eventos  erros  taxa_erro_%
+minuto                                                
+2026-12-07 02:00:00+00:00      103     10          9.7
+2026-12-07 01:58:00+00:00      120     20         16.7
+2026-12-07 03:14:00+00:00      125     18         14.4
+2026-12-07 01:59:00+00:00      128     18         14.1
+2026-12-07 02:01:00+00:00      132     18         13.6
+2026-12-07 02:02:00+00:00      133     22         16.5
+
+======================================================================
+02 · Latência por serviço
+======================================================================
+                  p50_ms  p95_ms  p99_ms
+service                                 
+checkout-service   417.0   649.0  3860.0
+payment-gateway    244.0   448.0  3631.0
+catalog-api         67.0  1406.0  2331.0
+inventory-worker    77.0   131.0   138.0
+auth-service        84.0   122.0   125.0
+api-gateway         36.0    52.0    53.0
+waf-edge            15.0    25.0    26.0
+
+Minutos com p95 acima de 4x o normal, por serviço:
+  catalog-api (normal 91 ms): 00:20, 00:21, 00:22, 00:23, 01:07, 01:08, 01:09, 01:10, 01:53, 01:54, 01:55, 01:56, 01:57, 02:41, 02:42, 02:43, 02:44
+  checkout-service (normal 627 ms): 00:10, 00:11, 00:12, 00:13, 00:14, 00:46, 00:47, 00:48, 00:49, 00:50, 01:22, 01:23, 01:24, 01:25, 01:26, 01:58, 01:59, 02:00, 02:01, 02:02, 02:34, 02:35, 02:36, 02:37, 02:38, 03:10, 03:11, 03:12, 03:13, 03:14
+  payment-gateway (normal 436 ms): 00:10, 00:11, 00:12, 00:13, 00:14, 00:46, 00:47, 00:48, 00:49, 00:50, 01:22, 01:23, 01:24, 01:25, 01:26, 01:58, 01:59, 02:00, 02:01, 02:02, 02:34, 02:35, 02:36, 02:37, 02:38, 03:10, 03:11, 03:12, 03:13, 03:14
+
+======================================================================
+03 · Transações e segurança
+======================================================================
+Transação que falhou, seguida pelo trace_id ef24edf63f06e2d9e6e74714e05034b5:
+                       timestamp          service                   event  status  duration_ms
+2026-12-07 00:00:05.119000+00:00      api-gateway       checkout_received     202            0
+2026-12-07 00:00:05.186000+00:00 checkout-service        checkout_started     202            0
+2026-12-07 00:00:05.319000+00:00 inventory-worker          stock_reserved     200          133
+2026-12-07 00:00:05.502000+00:00  payment-gateway    circuit_breaker_open     503          183
+2026-12-07 00:00:05.576000+00:00 inventory-worker          stock_released     200           74
+2026-12-07 00:00:05.634000+00:00 checkout-service checkout_payment_failed     502          448
+
+Passo do pagamento nas falhas de checkout:
+event
+payment_gateway_timeout    400
+circuit_breaker_open       144
+
+IPs com mais eventos de segurança:
+     client_ip                 event  ocorrencias                         primeiro                           ultimo                                rota                                            user_agent
+ 203.0.113.203       request_blocked         1229 2026-12-07 00:00:57.974000+00:00 2026-12-07 03:20:55.685000+00:00 /api/v1/search?q=%27%20OR%201%3D1--                                     sqlmap/1.8.11#dev
+ 203.0.113.204       request_blocked         1146 2026-12-07 00:00:57.352000+00:00 2026-12-07 03:20:55.743000+00:00            /assets/../../etc/passwd                                python-requests/2.32.3
+ 203.0.113.202 authentication_failed          795 2026-12-07 00:00:57.663000+00:00 2026-12-07 03:20:55.253000+00:00                         /auth/login                                python-requests/2.32.3
+ 203.0.113.201 authentication_failed          765 2026-12-07 00:01:00.826000+00:00 2026-12-07 03:20:54.981000+00:00                         /auth/login                                python-requests/2.32.3
+ 203.0.113.202   rate_limit_exceeded          378 2026-12-07 00:00:57.568000+00:00 2026-12-07 03:20:48.633000+00:00                         /auth/login                                python-requests/2.32.3
+ 203.0.113.201   rate_limit_exceeded          331 2026-12-07 00:01:03.068000+00:00 2026-12-07 03:20:56.666000+00:00                         /auth/login                                python-requests/2.32.3
+198.51.100.173   rate_limit_exceeded            6 2026-12-07 00:17:14.566000+00:00 2026-12-07 03:15:31.591000+00:00                         /stock/sync                           EcommerceApp-Android/4.12.0
+    192.0.2.10   rate_limit_exceeded            5 2026-12-07 01:12:49.505000+00:00 2026-12-07 03:02:57.366000+00:00                        /api/v1/home Mozilla/5.0 (iPhone; CPU iPhone OS 18_1) Safari/604.1
+
+Logins bem-sucedidos vindos dos IPs atacantes ['203.0.113.203', '203.0.113.204', '203.0.113.202', '203.0.113.201']: 0
+
+======================================================================
+04 · Resultados: incidentes e receita
+======================================================================
+Incidentes de erro (taxa acima de 4.4% por minuto = 4x a mediana):
+inicio_utc fim_utc  eventos  erros  taxa_erro_%                          servicos                                                                             principais_erros
+     00:10   00:15      795     91         11.4 checkout-service, payment-gateway        checkout_payment_failed (43), payment_gateway_timeout (30), circuit_breaker_open (13)
+     00:46   00:51      804    100         12.4 payment-gateway, checkout-service        checkout_payment_failed (48), payment_gateway_timeout (37), circuit_breaker_open (11)
+     01:22   01:27      755    114         15.1 payment-gateway, checkout-service        checkout_payment_failed (56), payment_gateway_timeout (42), circuit_breaker_open (14)
+     01:56   02:03     1686    127          7.5 payment-gateway, checkout-service checkout_payment_failed (46), payment_gateway_timeout (36), database_connection_timeout (31)
+     02:34   02:39      946     99         10.5 payment-gateway, checkout-service        checkout_payment_failed (49), payment_gateway_timeout (33), circuit_breaker_open (16)
+     02:43   02:44      539     25          4.6     catalog-api, checkout-service            database_connection_timeout (20), upstream_error (3), payment_gateway_timeout (1)
+     03:10   03:15      692     95         13.7 checkout-service, payment-gateway        checkout_payment_failed (47), payment_gateway_timeout (34), circuit_breaker_open (13)
+
+Erros dentro dos incidentes: 651 de 1602
+
+Timeouts de banco do catálogo (176) por minuto:
+minuto
+2026-12-07 00:20:00+00:00     7
+2026-12-07 00:21:00+00:00    15
+2026-12-07 00:22:00+00:00     7
+2026-12-07 00:23:00+00:00     6
+2026-12-07 01:07:00+00:00     7
+2026-12-07 01:08:00+00:00     6
+2026-12-07 01:09:00+00:00    13
+2026-12-07 01:10:00+00:00     4
+2026-12-07 01:53:00+00:00     2
+2026-12-07 01:54:00+00:00     9
+2026-12-07 01:55:00+00:00    12
+2026-12-07 01:56:00+00:00    19
+2026-12-07 01:57:00+00:00    12
+2026-12-07 02:41:00+00:00     7
+2026-12-07 02:42:00+00:00    13
+2026-12-07 02:43:00+00:00    20
+2026-12-07 02:44:00+00:00    17
+
+Receita (purchase_completed, 1 por order_id):
+  registros: 10703  |  pedidos únicos: 10703  |  descartados: 0
+  receita: R$ 10.037.044,39  |  ticket médio: R$ 937,78
